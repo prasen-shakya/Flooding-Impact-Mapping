@@ -1,11 +1,5 @@
 """Cleans up a model's flood map using elevation (no training).
 
-1. Seeds: areas the model is very sure are flood. The biggest ones are the main water.
-2. Water level: estimated from the ground height under the main water, in 500 m blocks.
-3. Remove: predicted flood more than 2 m above that level that isn't connected to trusted water.
-4. Add: low ground connected to trusted water.
-5. Safety limits: skip a step if it would add more than 3x or remove more than 30% of the model's flood.
-
 """
 import argparse
 
@@ -58,14 +52,14 @@ def blend(blocks, shape, block):
 
     out = np.empty((H, W), np.float32)
     ys = np.arange(blocks.shape[0])
-    for x0 in range(0, W, 512):  # in chunks to save memory
+    for x0 in range(0, W, 512):
         out[:, x0:x0 + 512] = np.stack([np.interp(yy, ys, rows[:, x]) for x in range(x0, min(W, x0 + 512))], axis=1)
 
     return out
 
 
 def block_stat(values, mask, block, q, n_min):
-    """q-th percentile of values[mask] in each block, NaN if the block has fewer than n_min pixels."""
+    
     H, W = values.shape
     nby, nbx = -(-H // block), -(-W // block)
     out = np.full((nby, nbx), np.nan, np.float32)

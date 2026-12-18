@@ -45,6 +45,8 @@ Comparison runs, same splits and settings:
 - `unet_rgb_folds.ipynb`: no elevation, RGB only (how much the DEM helps)
 - `unet_dem_orig_folds.ipynb`: trained on only the original 12 images (how much our extra labels help)
 - `unet_dem_2dem_folds.ipynb`: DEM given twice, in metres and scaled per image
+- `unet_prepost_folds.ipynb`: adds a photo from before the storm (needs `data/image_<i>/pre.tif`)
+- `unet_dem_finetune_folds.ipynb`: a second stage that unfreezes the whole ResNet50
 
 ### 2. Predict whole images
 
@@ -86,8 +88,6 @@ Then open `notebooks/impact/flooded_buildings.ipynb` and `notebooks/impact/flood
 | `buildings.py` | Finds the map squares (quadkeys) each image touches (`image_quadkeys`) and downloads Microsoft building footprints for them. |
 | `flooded_buildings.py` | Marks each building flooded / not flooded / unknown. `flood_map(i, model, cutoff)` gives the hand-drawn or predicted flood map; `label_image` grows each footprint by 2 pixels and calls it flooded if at least 25% of it is water. |
 | `roads.py` | Finds each image's counties with the Census geocoder (`image_counties`) and downloads TIGER/Line road files. `load_roads` returns the roads in a lon/lat box. |
-| `acquisition/` | Getting new areas: `noaa_tiles.py` (NOAA storm photos), `get_elevation_data.py` and `dem_for_mosaic.py` (USGS 1 m DEM), `new_area.sh` (does both for one area). |
-| `labeling/` | `draft_label.py` makes a rough label to correct by hand; `ann_to_label.py` turns the annotation tool's PNG into `label.tif`. |
 
 ### notebooks/
 
