@@ -1,4 +1,4 @@
-"""Loads the 3 EvaNet regions (Hurricane Matthew 2016, NC) as training tiles, same format as dataset.py.
+"""Loads the 3 EvaNet regions Hurricane Matthew 2016, NC as training tiles, same format as dataset.py.
 
 Source: EvaNet authors (https://github.com/MTSami/EvaNet). Files go in data/evanet_regions/Dataset/.
 Channels in the files: 0-2 RGB, 3 elevation, 4-6 pre-flood RGB (dropped, our images have none).
@@ -10,12 +10,12 @@ from dataset import DATA_DIR, cut_tiles
 REGIONS_DIR = DATA_DIR / "evanet_regions" / "Dataset"
 REGIONS = [1, 2, 3]
 
-# Elevations are in US feet (not documented), so convert to meters.
+# Elevations are in US feet so we convert to meters here
 DEM_TO_METERS = 0.3048
 
 
 def load_region(r):
-    """Reads RGB (uint8), DEM in meters (float32) and label (int8, 1 / 0 / -1) for one region."""
+    """Reads RGB, DEM in meters and label ( 1 / 0 / -1) for one region."""
     features = np.load(REGIONS_DIR / f"Region_{r}_Features7Channel.npy", allow_pickle=False, mmap_mode="r")
     label = np.load(REGIONS_DIR / f"Region_{r}_labels.npy", allow_pickle=False)
 
